@@ -1,0 +1,20 @@
+Academic Non-Commercial Research Use License
+
+Copyright (c) 2026 TMAplex Authors. All rights reserved.
+
+Permission is granted to use, copy and modify the TMAplex software solely for non-commercial academic research and educational use, provided that the above
+copyright notice and this permission notice appear in all copies. Commercial use requires prior
+written permission from the authors.
+
+Third-party notices:
+* `src/musk/` contains the unmodified MUSK model architecture implementation from Stanford
+  University (`https://github.com/lilab-stanford/MUSK`, Copyright (c) 2025 Stanford University,
+  by Jinxi Xiang), distributed under the Creative Commons Attribution-NonCommercial-NoDerivatives
+  4.0 International License (CC BY-NC-ND 4.0), which incorporates Microsoft TorchScale components
+  under the MIT License.
+  See https://creativecommons.org/licenses/by-nc-nd/4.0/ and THIRD_PARTY_LICENSES/TorchScale-MIT.txt.
+* The complete TMAplex checkpoint is outside this source release. The upstream MUSK model
+  access terms are available at https://huggingface.co/xiangjx/musk.
+* Public TCGA-STAD whole-slide patches and processed clinicomolecular tables in `examples/` are
+  derived from open-access NCI Genomic Data Commons and cBioPortal resources under their
+  respective open-access data use policies.

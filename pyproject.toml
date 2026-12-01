@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tmaplex"
+version = "1.0.0"
+description = "Virtual spatial proteomics from routine H&E histology: halo-buffered TMAplex 33-protein regional maps, CODEX-calibrated spatial readouts and TileFuse MIL"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Jiawei Wang" },
+    { name = "Siwei Pan" },
+    { name = "Zhiqing Wang" },
+    { name = "Gangjian Wang" },
+    { name = "Ruolan Zhang" },
+    { name = "Weiwei Zhu" },
+    { name = "Zhiyuan Xu" },
+    { name = "Xiangdong Cheng" },
+    { name = "Yitao Yang" },
+    { name = "Can Hu" },
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "pillow>=10.0",
+]
+
+[project.urls]
+Repository = "https://github.com/y-itao/TMAplex"
+
+[project.optional-dependencies]
+infer = [
+    "torch>=2.1",
+    "timm>=0.9.8",
+    "fairscale>=0.4",
+    "einops>=0.7",
+    "safetensors>=0.4",
+    "huggingface_hub>=0.20",
+    "opencv-python-headless>=4.8",
+    "openslide-python>=1.3",
+    "openslide-bin>=4.0",
+    "tifffile>=2023.1",
+]
+tilefuse = ["torch>=2.1", "lifelines>=0.27"]
+reproduce = ["lifelines>=0.27", "statsmodels>=0.14"]
+test = ["pytest>=7"]
+
+[project.scripts]
+tmaplex = "tmaplex.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tmaplex = ["data/*.json", "data/*.npz", "data/*.csv"]

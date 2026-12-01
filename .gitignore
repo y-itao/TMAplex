@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+/data/
+outputs/
+examples/patch_demo/outputs/
+examples/tcga_stad_reproduce/outputs/
+*.safetensors
+*.pth
+*.pt
+
+.DS_Store

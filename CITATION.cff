@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use TMAplex, please cite our study and the MUSK foundation model."
+title: "TMAplex maps T cell niches in gastric cancer histology using spatial proteomics from tissue microarrays"
+version: 1.0.0
+url: "https://github.com/y-itao/TMAplex"
+authors:
+  - family-names: Wang
+    given-names: Jiawei
+  - family-names: Pan
+    given-names: Siwei
+  - family-names: Wang
+    given-names: Zhiqing
+  - family-names: Wang
+    given-names: Gangjian
+  - family-names: Zhang
+    given-names: Ruolan
+  - family-names: Zhu
+    given-names: Weiwei
+  - family-names: Xu
+    given-names: Zhiyuan
+  - family-names: Cheng
+    given-names: Xiangdong
+  - family-names: Yang
+    given-names: Yitao
+  - family-names: Hu
+    given-names: Can
+references:
+  - type: article
+    title: "A vision-language foundation model for precision oncology"
+    authors:
+      - family-names: Xiang
+        given-names: Jinxi
+    journal: Nature
+    volume: 638
+    start: 769
+    end: 778
+    year: 2025
+    doi: "10.1038/s41586-024-08378-w"
