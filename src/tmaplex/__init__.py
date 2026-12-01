@@ -11,5 +11,5 @@ Heavy dependencies (PyTorch, OpenSlide) are imported lazily so that the
 readout and downstream statistical utilities work in a NumPy/SciPy-only environment.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 MODEL_NAME = "TMAplex"

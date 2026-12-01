@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tmaplex"
-version = "1.0.0"
+version = "1.0.1"
 description = "Virtual spatial proteomics from routine H&E histology: halo-buffered TMAplex 33-protein regional maps, CODEX-calibrated spatial readouts and TileFuse MIL"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use TMAplex, please cite our study and the MUSK foundation model."
 title: "TMAplex maps T cell niches in gastric cancer histology using spatial proteomics from tissue microarrays"
-version: 1.0.0
+version: 1.0.1
 url: "https://github.com/y-itao/TMAplex"
 authors:
   - family-names: Wang

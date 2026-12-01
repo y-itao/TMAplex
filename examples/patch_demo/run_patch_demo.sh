@@ -5,9 +5,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 cd "$REPO_ROOT"
 
-ARGS=()
-if [[ -n "${WEIGHTS:-}" ]]; then ARGS+=(--weights "$WEIGHTS"); fi
-if [[ -n "${DEVICE:-}" ]]; then ARGS+=(--device "$DEVICE"); fi
-if [[ -n "${OUT:-}" ]]; then ARGS+=(--out "$OUT"); fi
+if [[ -n "${WEIGHTS:-}" ]]; then set -- "$@" --weights "$WEIGHTS"; fi
+if [[ -n "${DEVICE:-}" ]]; then set -- "$@" --device "$DEVICE"; fi
+if [[ -n "${OUT:-}" ]]; then set -- "$@" --out "$OUT"; fi
 
-python examples/patch_demo/run_patch_demo.py "${ARGS[@]}"
+exec python examples/patch_demo/run_patch_demo.py "$@"

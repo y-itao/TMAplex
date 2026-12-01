@@ -30,7 +30,7 @@ def synthetic_map(ny=24, nx=30, seed=0, hole=True):
 
 
 def test_package_metadata_and_frozen_parameters():
-    assert __version__ == "1.0.0" and MODEL_NAME == "TMAplex"
+    assert __version__ == "1.0.1" and MODEL_NAME == "TMAplex"
     assert len(M) == 33 and len(set(M)) == 33
     for q in (75, 80, 90):
         t = params.quantile_thresholds(q)

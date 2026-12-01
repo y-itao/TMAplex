@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+The patch and whole-slide demo launchers support Bash 3.2, including the system shell on macOS, when optional arguments are omitted.
+
 ## 1.0.0
 
 Public code release accompanying the TMAplex manuscript:
