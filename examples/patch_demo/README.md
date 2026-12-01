@@ -1,6 +1,6 @@
 # Quick Patch Demo (with Reference Values)
 
-This demo uses an authorized local checkpoint to run **TMAplex** directly on two de-identified, open-access TCGA-STAD H&E
+This demo runs **TMAplex** on two open-access TCGA-STAD H&E
 image patches (`0.4937 µm/px`, `1,024 × 1,024 px`, covering `5 × 5 = 25` windows and `15 × 15 = 225`
 subregions of `32.5 µm`) and verifies numerical agreement against pre-computed reference outputs:
 
@@ -13,13 +13,14 @@ No whole-slide `.svs` download or OpenSlide installation is required for this de
 
 ## Run
 
-```bash
-export TMAPLEX_WEIGHTS=/path/to/model.safetensors
-bash examples/patch_demo/run_patch_demo.sh
+Follow the [model weight setup](../../weights/README.md), then run from the repository root:
 
-# Or specify a local model.safetensors path explicitly:
-python examples/patch_demo/run_patch_demo.py --weights /path/to/model.safetensors
+```bash
+bash examples/patch_demo/run_patch_demo.sh
 ```
+
+A successful run prints `Verification Summary (PASS)`. The protein maps, readouts and
+`verification_summary.json` are saved in `examples/patch_demo/outputs/`.
 
 Inference time depends on hardware. The release check took approximately 51 seconds per patch on a CPU after model loading.
 

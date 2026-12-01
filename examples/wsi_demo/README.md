@@ -2,10 +2,11 @@
 
 Downloads one open-access diagnostic whole-slide image from the NCI Genomic Data Commons (`TCGA-HU-A4GN-01Z-00-DX1`, `77 MB`), runs halo-buffered `tmaplex infer` across the full slide, extracts CODEX-calibrated spatial readouts, and renders spatial overview panels.
 
-## Run with an authorized local TMAplex checkpoint
+## Run the demo
+
+Follow the [model weight setup](../../weights/README.md), then run from the repository root.
 
 ```bash
-export TMAPLEX_WEIGHTS=/path/to/model.safetensors
 bash examples/wsi_demo/run_wsi_demo.sh
 ```
 

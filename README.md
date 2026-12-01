@@ -64,11 +64,12 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-**Model access.** The public release includes processed TCGA-STAD tables, example protein maps and
-frozen calibration parameters. These files support the cohort analyses and spatial readouts without
-a model checkpoint. Inference on new H&E images requires a separately authorized, complete TMAplex
-checkpoint. The checkpoint incorporates a MUSK visual backbone and is outside this code release.
-See the [local weight instructions](weights/README.md) and [MUSK model terms](https://huggingface.co/xiangjx/musk).
+### Model weights
+
+Download `model.safetensors` (1.83 GiB) from the [TMAplex weights folder on Google Drive](https://drive.google.com/drive/folders/1fiZo8yoG_Kf5Y5-3tHovscPnY5mMPpnm?usp=drive_link).
+Save it as `weights/model.safetensors` in the cloned repository. This single file contains the
+weights for patch and whole-slide inference. To verify the download, follow the
+[checksum instructions](weights/README.md#verify-the-download).
 
 ---
 
@@ -81,11 +82,13 @@ See the [local weight instructions](weights/README.md) and [MUSK model terms](ht
 pre-computed reference `.maps.npz` and `reference_readouts.csv`:
 
 ```bash
-export TMAPLEX_WEIGHTS=/path/to/model.safetensors
 bash examples/patch_demo/run_patch_demo.sh
 ```
 
-To compute spatial readouts directly from the example maps supplied here, run:
+The demo prints `Verification Summary (PASS)` when both predicted protein maps match the
+references within tolerance. It saves the results in `examples/patch_demo/outputs/`.
+
+To compute spatial readouts directly from the supplied reference maps, run:
 
 ```bash
 tmaplex readouts examples/patch_demo/reference --out outputs/reference_readouts.csv
@@ -132,8 +135,8 @@ from tmaplex.model import load_tmaplex
 from tmaplex.infer import infer_slide
 from tmaplex.readouts import load_map, slide_readouts
 
-# Load an authorized local TMAplex checkpoint
-model, info = load_tmaplex("/path/to/model.safetensors", device="cuda")
+# Load the downloaded checkpoint from the repository root
+model, info = load_tmaplex("weights/model.safetensors", device="cuda")
 
 # Run inference on an H&E whole-slide image (.svs/.ndpi/.tiff) or image patch (with mpp)
 infer_slide(model, "examples/patch_demo/patches/tcga_stad_msi_h_patch.png",
